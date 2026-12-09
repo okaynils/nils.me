@@ -1,15 +1,8 @@
 import { useEffect, useState } from "react";
 import { NowPlaying } from "@nils/ui";
 
-// Spotify scrobbles to Last.fm, and Last.fm's read-only API key is meant to
-// be public and allows browser requests, so this static site can ask directly.
-const USER = "okaynils";
-const API_KEY = "6ff7403ce54c66b7c251088944ff8df2";
-const ENDPOINT = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${USER}&api_key=${API_KEY}&format=json&limit=1`;
+const ENDPOINT = import.meta.env.VITE_LISTENING_ENDPOINT;
 const POLL_MS = 30_000;
-
-// Last.fm's grey star, sent when a track has no cover.
-const PLACEHOLDER = "2a96cbd8b46e442fc41c2b86b821562f";
 
 interface Scrobble {
   title: string;
@@ -21,33 +14,13 @@ interface Scrobble {
   playedAt?: number;
 }
 
-interface LastFmTrack {
-  name: string;
-  url: string;
-  artist: { "#text": string };
-  image: { size: string; "#text": string }[];
-  "@attr"?: { nowplaying?: string };
-  date?: { uts: string };
-}
-
 type Status = { kind: "loading" } | { kind: "offline" } | { kind: "ok"; scrobble: Scrobble | null };
 
 async function latest(): Promise<Scrobble | null> {
+  if (!ENDPOINT) throw new Error("Missing listening endpoint");
   const res = await fetch(ENDPOINT);
   if (!res.ok) throw new Error(String(res.status));
-  const data = await res.json();
-  const tracks = data.recenttracks?.track;
-  const t: LastFmTrack | undefined = Array.isArray(tracks) ? tracks[0] : tracks;
-  if (!t) return null;
-  const artwork = t.image.find((i) => i.size === "medium")?.["#text"];
-  return {
-    title: t.name,
-    artist: t.artist["#text"],
-    artwork: artwork && !artwork.includes(PLACEHOLDER) ? artwork : undefined,
-    href: t.url,
-    nowPlaying: t["@attr"]?.nowplaying === "true",
-    playedAt: t.date ? Number(t.date.uts) : undefined,
-  };
+  return res.json();
 }
 
 export function ListeningNow() {
@@ -89,8 +62,6 @@ export function ListeningNow() {
 
   const s = status.kind === "ok" ? status.scrobble : null;
   if (s?.nowPlaying) {
-    // Last.fm doesn't report a position, so the row shows the track and the
-    // equaliser without a progress line.
     return (
       <NowPlaying
         variant="row"
@@ -111,7 +82,7 @@ export function ListeningNow() {
       )}
       <span className="min-w-0 flex-1 truncate">
         {status.kind === "offline" ? (
-          "can't reach last.fm right now"
+          "listening activity unavailable"
         ) : s ? (
           <>
             last played{" "}
