@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
-import { Link, LocalTime } from "@nils/ui";
+import { LocalTime } from "@nils/ui";
 import { Layout, Row, Section } from "../components/layout";
 import { notes } from "../notes";
 import { Moth } from "../components/moth";
-import { ListeningNow } from "../components/listening-now";
 
 const projects = [
   { name: "turbine", href: "https://turbine.so/", about: "agentic autopilot for your calendar, todos and email" },
@@ -28,7 +26,7 @@ export function Home() {
         and other computer vision for the liu formula student driverless team.
       </p>
       <p className="mt-2 text-base leading-6 text-ink">
-        i want to spend my career teaching machines to understand the physical world. right now i'm looking for a master's thesis on learning, perceiving or predicting physical systems at a company or research institute. if that's you, <SayHi />.
+        i want to spend my career teaching machines to understand the physical world. i'm pursuing a master's thesis on understanding how world models learn. next fall, i'll be joining comma ai in san diego on a mission to make driving more chill.
       </p>
       <LocalTime timeZone="Europe/Stockholm" label="linköping" showDifference className="mt-2 lowercase" />
 
@@ -53,7 +51,6 @@ export function Home() {
       </Section>
 
       <Section id="listening" label="listening">
-        <ListeningNow />
         <ul>
           {playlists.map((p) => (
             <Row key={p.name} href={p.href} external>
@@ -67,13 +64,4 @@ export function Home() {
       <Moth />
     </Layout>
   );
-}
-
-// The address never appears whole in the prerendered HTML, so scrapers reading
-// the page don't find it; without JavaScript the link falls back to the about
-// page, where it's written out.
-function SayHi() {
-  const [href, setHref] = useState("/about#elsewhere");
-  useEffect(() => setHref(`mailto:${["nilsfahrni", "protonmail.com"].join("@")}`), []);
-  return <Link href={href}>say hi</Link>;
 }
