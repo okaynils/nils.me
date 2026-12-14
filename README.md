@@ -12,8 +12,8 @@ bun run build    # static site in dist/
 
 The site reads public track metadata from a Cloudflare Worker. One SQLite-backed Durable Object caches playback for 30 seconds across visitors and stores rotated refresh tokens.
 
-1. Create a Spotify Personal app on your Premium account. Authorize your own account using the [Authorization Code flow](https://developer.spotify.com/personal/documentation/web-api/tutorials/user-authorization) with `user-read-currently-playing user-read-recently-played`.
-2. From `listening-worker/`, authenticate with `npx wrangler login` and deploy with `npx wrangler deploy` on Workers Free. Set each secret using `npx wrangler secret put NAME`: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN`. Renew the refresh-token secret when the Spotify grant expires.
+1. Create a Spotify Personal app on your Premium account and register `http://127.0.0.1:8888/callback` as its redirect URI.
+2. From `listening-worker/`, authenticate with `npx wrangler login` and deploy with `npx wrangler deploy` on Workers Free. Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` with `npx wrangler secret put NAME`. Run `python3 authorize.py` and approve playback access in your browser. The helper installs `SPOTIFY_REFRESH_TOKEN` directly through Wrangler. Repeat it when Spotify authorization expires.
 3. Set the GitHub Actions repository variable `VITE_LISTENING_ENDPOINT` to the deployed workers.dev URL followed by `/listening`, then run the Site workflow. For local development set the same variable in your shell before starting Vite.
 
 ## Pages
