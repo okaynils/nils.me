@@ -31,6 +31,8 @@ jobs:
       - run: bun install --frozen-lockfile && bun run --cwd packages/ui build
         working-directory: ui
       - run: bun install && bun run typecheck && bun run build
+        env:
+          VITE_LISTENING_ENDPOINT: ${{ vars.VITE_LISTENING_ENDPOINT }}
         working-directory: nils.me
       - uses: actions/upload-pages-artifact@v3
         with:

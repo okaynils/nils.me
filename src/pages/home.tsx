@@ -1,3 +1,4 @@
+import { ListeningNow } from "../components/listening-now";
 import { LocalTime } from "@nils/ui";
 import { Layout, Row, Section } from "../components/layout";
 import { notes } from "../notes";
@@ -50,6 +51,7 @@ export function Home() {
       </Section>
 
       <Section id="listening" label="listening">
+        <ListeningNow />
         <ul>
           {playlists.map((p) => (
             <Row key={p.name} href={p.href} external>
