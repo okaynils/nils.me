@@ -4,10 +4,10 @@ import { notes } from "../notes";
 import { Moth } from "../components/moth";
 
 const projects = [
-  { name: "turbine", href: "https://turbine.so/", about: "agentic autopilot for your calendar, todos and email" },
+  { name: "fs-openpilot", href: "https://github.com/okaynils/fs-openpilot", about: "end-to-end formula student driving for everyone" },
   { name: "fs-cone-kit", href: "https://github.com/okaynils/fs-cone-kit", about: "computer vision pipeline for formula student teams" },
-  { name: "fs-openpilot", href: "https://github.com/okaynils/fs-openpilot", about: "camera-only formula student driving for everyone" },
   { name: "lil memory", href: "https://lilmemory.nils.me/", about: "local, markdown-based memory for agents" },
+  { name: "turbine", href: "https://turbine.so/", about: "agentic autopilot for your calendar, todos and email" },
   { name: "notchjam", href: "https://notchjam.nils.me/", about: "spotify lyrics in your mac's notch" },
   { name: "nils/ui", href: "https://ui.nils.me/", about: "my ui kit, which this site is built with" },
 ];
@@ -22,11 +22,10 @@ export function Home() {
   return (
     <Layout current="home">
       <p className="text-base leading-6 text-ink">
-        master's student in statistics and machine learning at linköping university, sweden. i build the slam system
-        and other computer vision for the liu formula student driverless team.
+        master's student in statistics and machine learning at linköping university, sweden. <br/>i build the slam system and other computer vision systems for the liu formula student driverless team.
       </p>
       <p className="mt-2 text-base leading-6 text-ink">
-        i want to spend my career teaching machines to understand the physical world. i'm pursuing a master's thesis on understanding how world models learn. next fall, i'll be joining comma ai in san diego on a mission to make driving more chill.
+        i want to spend my career teaching machines to understand the physical world. next fall, i'll be joining comma ai in san diego on a mission to make driving more chill.
       </p>
       <LocalTime timeZone="Europe/Stockholm" label="linköping" showDifference className="mt-2 lowercase" />
 

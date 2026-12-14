@@ -18,12 +18,8 @@ const likes = [
 const elsewhere = [
   { name: "github", href: "https://github.com/okaynils" },
   { name: "x", href: "https://x.com/okaynils" },
-  { name: "linkedin", href: "https://www.linkedin.com/in/nilsfahrni" },
-  { name: "instagram", href: "https://instagram.com/okaynils" },
   { name: "strava", href: "https://www.strava.com/athletes/116522759" },
-  { name: "letterboxd", href: "https://letterboxd.com/okaynils" },
-  { name: "spotify", href: "https://open.spotify.com/user/tofusandwich4" },
-  { name: "resume", href: resume },
+  { name: "spotify", href: "https://open.spotify.com/user/tofusandwich4" }
 ];
 
 const link = "text-accent underline decoration-accent/35 underline-offset-[3px] hover:decoration-accent";
