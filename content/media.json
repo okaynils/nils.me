@@ -1,0 +1,70 @@
+{
+  "movies": {
+    "favorites": [
+      {
+        "title": "The Social Network",
+        "href": "https://letterboxd.com/film/the-social-network/",
+        "year": "2010",
+        "cover": "/images/movies/the-social-network.jpg"
+      },
+      {
+        "title": "Good Will Hunting",
+        "href": "https://letterboxd.com/film/good-will-hunting/",
+        "year": "1997",
+        "cover": "/images/movies/good-will-hunting.jpg"
+      },
+      {
+        "title": "La La Land",
+        "href": "https://letterboxd.com/film/la-la-land/",
+        "year": "2016",
+        "cover": "/images/movies/la-la-land.jpg"
+      },
+      {
+        "title": "Bleeder",
+        "href": "https://letterboxd.com/film/bleeder/",
+        "year": "1999",
+        "cover": "/images/movies/bleeder.jpg"
+      }
+    ],
+    "log": [
+      {
+        "title": "Love Actually",
+        "href": "https://letterboxd.com/okaynils/film/love-actually/",
+        "date": "2026-12-13",
+        "cover": "/images/movies/love-actually.jpg",
+        "rating": 3.0
+      },
+      {
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "href": "https://letterboxd.com/okaynils/film/the-hunger-games-sunrise-on-the-reaping/",
+        "date": "2026-12-12",
+        "cover": "/images/movies/the-hunger-games-sunrise-on-the-reaping.jpg",
+        "rating": 3.5
+      },
+      {
+        "title": "Home Alone",
+        "href": "https://letterboxd.com/okaynils/film/home-alone/",
+        "date": "2026-12-03",
+        "cover": "/images/movies/home-alone.jpg",
+        "rating": 3.0
+      },
+      {
+        "title": "Call Me by Your Name",
+        "href": "https://letterboxd.com/okaynils/film/call-me-by-your-name/",
+        "date": "2026-11-28",
+        "cover": "/images/movies/call-me-by-your-name.jpg",
+        "rating": 3.5
+      }
+    ]
+  },
+  "books": {
+    "current": [
+      {
+        "title": "Norwegian Wood",
+        "href": "https://www.goodreads.com/book/show/11297",
+        "author": "Haruki Murakami",
+        "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713542603l/11297._SY75_.jpg"
+      }
+    ]
+  }
+}

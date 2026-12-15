@@ -16,6 +16,14 @@ The site reads public track metadata from a Cloudflare Worker. One SQLite-backed
 2. From `listening-worker/`, authenticate with `npx wrangler login` and deploy with `npx wrangler deploy` on Workers Free. Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` with `npx wrangler secret put NAME`. Run `python3 authorize.py` and approve playback access in your browser. The helper installs `SPOTIFY_REFRESH_TOKEN` directly through Wrangler. Repeat it when Spotify authorization expires.
 3. Set the GitHub Actions repository variable `VITE_LISTENING_ENDPOINT` to the deployed workers.dev URL followed by `/listening`, then run the Site workflow. For local development set the same variable in your shell before starting Vite.
 
+## About page favorites and diary
+
+Run `python3 scripts/media.py` to refresh `content/media.json`. The Pages workflow does this before publishing and daily at 05:23 UTC. Each list keeps its previous entries if the source fails. A valid empty Goodreads shelf clears its list. Edit the JSON to remove stale entries.
+
+The movie log uses Letterboxd RSS. Profile pins come from the public profile HTML when accessible. Goodreads uses only the public `currently-reading` widget. The site parses the widget markup at build time without executing third-party scripts.
+
+For a private Goodreads profile, keep the library export outside the repository and run `python3 scripts/media.py ~/Downloads/goodreads_library_export.csv`. This imports up to four currently reading entries.
+
 ## Pages
 
 - `/`: intro, what I'm working on, writing, playlists (`src/pages/home.tsx`)

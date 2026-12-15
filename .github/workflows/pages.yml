@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"
 
 permissions:
   contents: read
@@ -27,6 +29,13 @@ jobs:
         with:
           repository: okaynils/ui
           path: ui
+      - uses: actions/cache@v4
+        with:
+          path: nils.me/content/media.json
+          key: media-${{ hashFiles('nils.me/content/media.json') }}-${{ github.run_id }}
+          restore-keys: media-${{ hashFiles('nils.me/content/media.json') }}-
+      - run: python3 scripts/media.py
+        working-directory: nils.me
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile && bun run --cwd packages/ui build
         working-directory: ui
