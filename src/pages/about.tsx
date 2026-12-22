@@ -13,7 +13,7 @@ const cornerstones = [
 
 const likes = [
   "drawing", "reading books", "hiking", "lifting", "road biking", "running", "skateboarding",
-  "robot perception", "architecture", "conservation", "birds", "moths",
+  "robots & intelligence", "architecture", "conservation", "birds", "moths", "b1.7.3 minecraft",
 ];
 
 const elsewhere = [
@@ -77,15 +77,6 @@ export function About() {
           ))}
         </ul>
         <p className="mt-1.5 text-xs text-ink-3">nilsfahrni [at] protonmail [dot] com, or reach me through mutuals</p>
-      </Section>
-
-      <Section label="this site">
-        <p className="text-ui leading-6 text-ink-2">
-          static html, prerendered from react and{" "}
-          <a className={link} href="https://ui.nils.me/">nils/ui</a>. it used to be hand-written html with a few lines
-          of css; that's still in the{" "}
-          <a className={link} href="https://github.com/okaynils/nils.me">git history</a>.
-        </p>
       </Section>
     </Layout>
   );
