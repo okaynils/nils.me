@@ -23,7 +23,7 @@ const marked = new Marked({
 });
 
 export function renderNote(source: string): { meta: NoteMeta; html: string } {
-  const match = /^---\n([\s\S]*?)\n---\n/.exec(source);
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source);
   if (!match) throw new Error("Note is missing its frontmatter block.");
 
   const meta: Record<string, string> = {};
