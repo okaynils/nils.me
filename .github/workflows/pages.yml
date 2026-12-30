@@ -43,6 +43,13 @@ jobs:
         env:
           VITE_LISTENING_ENDPOINT: ${{ vars.VITE_LISTENING_ENDPOINT }}
         working-directory: nils.me
+      - uses: actions/checkout@v4
+        with:
+          repository: okaynils/forever-world
+          path: forever-world
+          persist-credentials: false
+          sparse-checkout: public/world
+      - run: cp -R forever-world/public/world nils.me/dist/world
       - uses: actions/upload-pages-artifact@v3
         with:
           path: nils.me/dist
