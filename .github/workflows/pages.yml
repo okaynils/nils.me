@@ -46,6 +46,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: okaynils/forever-world
+          ref: main
+          ssh-key: ${{ secrets.FOREVER_WORLD_DEPLOY_KEY }}
           path: forever-world
           persist-credentials: false
           sparse-checkout: public/world
