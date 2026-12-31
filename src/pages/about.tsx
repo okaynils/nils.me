@@ -1,3 +1,4 @@
+import { WorldPostcard } from "../components/world-postcard";
 import media from "../../content/media.json";
 import { Layout, Row, Section } from "../components/layout";
 
@@ -13,7 +14,7 @@ const cornerstones = [
 
 const likes = [
   "drawing", "reading books", "hiking", "lifting", "road biking", "running", "skateboarding",
-  "robots & intelligence", "architecture", "conservation", "birds", "moths", "b1.7.3 minecraft",
+  "robots & intelligence", "architecture", "conservation", "birds", "moths", "minecraft b1.7.3",
 ];
 
 const elsewhere = [
@@ -58,6 +59,8 @@ export function About() {
           )}
         </div>
       </Section>
+
+      <WorldPostcard />
 
       <Section label="values">
         <p className="text-ui leading-6 text-ink-2">

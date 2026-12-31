@@ -97,3 +97,11 @@ body {
     color: var(--ui-ink-3);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .harbor-ripples { animation: harbor-tide 3s steps(3) infinite alternate; }
+  @keyframes harbor-tide {
+    from { transform: translateX(-2px); opacity: .25; }
+    to { transform: translateX(2px); opacity: .85; }
+  }
+}
