@@ -41,8 +41,8 @@ export function WorldPostcard() {
   return (
     <Section id="forever-world" label="my forever world">
       <p className="mb-3 text-ui leading-6 text-ink-2">
-        a forever world is one minecraft save you keep coming back to. mine is my meditative outlet,
-        a painting that evolves one block at a time. beta 1.7.3 is a comfort pick from my childhood.
+        a forever world is one minecraft save you keep coming back to. this is my meditative outlet,
+        kind of like a painting that evolves over time. beta 1.7.3 is a comfort pick from my childhood.
       </p>
       <div className="relative">
         <a href={night ? "/world/#143,155,70,82,135,35,1" : "/world/#143,155,70,82,135,35,0"}
